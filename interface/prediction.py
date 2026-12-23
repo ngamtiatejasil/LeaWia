@@ -24,7 +24,12 @@ def prediction_tab():
     st.header("Estimation du pourcentage de réussite")
     st.write("Renseignez vos informations quotidiennes pour estimer votre note")
 
-    model = load_model()
+    try:
+        model = load_model()
+    except Exception as e:
+        st.error(f"Impossible de charger le modèle : {e}")
+        st.info("Vérifiez que les versions de requirements.txt correspondent à celles utilisées pour entraîner le modèle.")
+        return
     if model is None:
         st.error("Modèle introuvable. Exécutez d'abord `python train_model.py`.")
         return
